@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cairnlight — When the Mountain Calls (ASCII roguelike)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10141c; color: #d8dee9;
+         font-family: ui-monospace, Menlo, Consolas, monospace; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+           padding: 10px 18px 4px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: 3px; color: #f2c14e; }
+  h1 small { font-size: 13px; letter-spacing: 1px; color: #9fb3c8; }
+  #route { padding: 2px 18px 8px; font-size: 12px; color: #7d8ea3; }
+  .route-here { color: #f2c14e; font-weight: bold; }
+  main { display: flex; gap: 14px; padding: 0 18px; align-items: flex-start; }
+  #map { font-size: 21px; line-height: 1.12; letter-spacing: 2px; margin: 0;
+         background: #161c28; border: 1px solid #2c3a4f; border-radius: 8px;
+         padding: 12px 14px; white-space: pre; }
+  aside { width: 430px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+  .panel { background: #161c28; border: 1px solid #2c3a4f; border-radius: 8px; padding: 9px 12px; }
+  .panel-title { color: #f2c14e; font-weight: bold; letter-spacing: 1px; margin-bottom: 5px; }
+  .clue { color: #a8c7a1; margin-top: 5px; }
+  .phase { color: #e8b4b8; }
+  .dim { color: #7d8ea3; }
+  .option { margin: 5px 0; }
+  .key { color: #10141c; background: #f2c14e; border-radius: 3px; padding: 0 5px; font-weight: bold; }
+  .price { color: #b9c6d6; }
+  .intent { color: #ff8a80; font-weight: bold; }
+  .changed { color: #ffb74d; margin-top: 4px; }
+  #status { padding: 8px 18px 0; font-size: 14px; }
+  #log { padding: 4px 18px; color: #9fb3c8; font-size: 13px; min-height: 86px; }
+  footer { padding: 6px 18px 12px; color: #7d8ea3; font-size: 12.5px; }
+  .outcome { margin: 10px 18px; border: 2px solid #f2c14e; border-radius: 8px;
+             padding: 12px 16px; background: #1d2433; font-size: 15px; }
+  .outcome-title { font-size: 24px; color: #f2c14e; letter-spacing: 3px; }
+  .player { color: #ffd54f; font-weight: bold; }
+  .player-threat { color: #10141c; background: #ff5252; font-weight: bold; }
+  .threat { background: #5c1a1a; }
+  .threat-key { background: #5c1a1a; color: #ff8a80; padding: 0 4px; }
+  .foe { color: #e57373; font-weight: bold; }
+  .foe-hot { color: #fff; background: #b71c1c; font-weight: bold; }
+  .rock { color: #5d6d7e; } .pine { color: #43a047; } .river { color: #42a5f5; }
+  .bridge { color: #bcaaa4; } .scree { color: #a1887f; } .ice { color: #b3e5fc; }
+  .peak { color: #eceff1; } .floor { color: #37474f; } .home { color: #ffd54f; font-weight: bold; }
+  .clue { } .gate { color: #80cbc4; font-weight: bold; }
+  .quest { color: #ffea00; font-weight: bold; } .item { color: #69f0ae; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CAIRNLIGHT <small>WHEN THE MOUNTAIN CALLS — an ASCII roguelike</small></h1>
+  <div>one @ &middot; nine regions &middot; one quest &middot; death ends the run</div>
+</header>
+<div id="route"></div>
+<main>
+  <pre id="map" aria-label="ASCII map"></pre>
+  <aside>
+    <section class="panel" id="quest"></section>
+    <section class="panel" id="options"></section>
+    <section class="panel" id="gear"></section>
+  </aside>
+</main>
+<div id="status"></div>
+<div id="outcome"></div>
+<div id="log"></div>
+<footer>
+  Move WASD / arrows / hjkl (bump a foe to strike) &middot; [F] strike &middot; [V] shove (2 stamina)
+  &middot; [P] pin with a piton &middot; [G] gear counter &middot; [B] brace (halve the red strike)
+  &middot; [E] interact &middot; [1] eat &middot; [.] wait &middot; [R] retry seed &middot; [N] new mountain
+  &middot; red tiles = a telegraphed strike lands there after your next action; every answer has a price.
+  <br>Original ASCII art and code by the maker; no external assets, no libraries, no network.
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
